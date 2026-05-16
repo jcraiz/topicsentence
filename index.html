@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Topic Sentence Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f4f7fc;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1rem;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            padding: 2.5rem;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+        }
+        .subtitle {
+            color: #475569;
+            margin-bottom: 2rem;
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+            font-weight: 500;
+        }
+        section {
+            margin-bottom: 2.8rem;
+        }
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1e3a5f;
+        }
+        .question {
+            background: #f8fafc;
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            margin-bottom: 1.3rem;
+            border: 1px solid #e2e8f0;
+        }
+        .question p {
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 0.9rem;
+        }
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 400;
+            cursor: pointer;
+            padding: 0.4rem 0.6rem;
+            border-radius: 0.5rem;
+            transition: background 0.15s;
+        }
+        .options label:hover {
+            background: #eef2ff;
+        }
+        .feedback {
+            font-size: 0.9rem;
+            min-height: 1.4rem;
+            font-weight: 500;
+        }
+        .correct-feedback {
+            color: #0d9488;
+        }
+        .incorrect-feedback {
+            color: #b91c1c;
+        }
+        select, input[type="text"] {
+            padding: 0.6rem 0.8rem;
+            border-radius: 0.6rem;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+            width: 100%;
+            max-width: 280px;
+            margin-top: 0.3rem;
+            background: white;
+        }
+        .classify-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.6rem;
+        }
+        .classify-row span {
+            font-weight: 500;
+            min-width: 220px;
+        }
+        .check-btn {
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 2.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 0.6rem;
+        }
+        .check-btn:hover {
+            background: #1e293b;
+        }
+        .reset-btn {
+            background: transparent;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            padding: 0.6rem 1.8rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            margin-left: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .reset-btn:hover {
+            background: #f1f5f9;
+        }
+        hr {
+            margin: 2rem 0 1.5rem;
+            border: 0.5px solid #e2e8f0;
+        }
+        .score-box {
+            background: #eef2ff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .paragraph-text {
+            background: #fff7ed;
+            padding: 1.2rem;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Topic Sentence Workout</h1>
+        <div class="subtitle">Interactive practice · Immediate feedback · Modeled on George Brown College TLC exercises</div>
+
+        <!-- ============ SECTION 1: DEFINITION QUIZ ============ -->
+        <section id="definition-quiz">
+            <h2>🧠 Part 1: What Is a Topic Sentence? (3 Questions)</h2>
+            <div id="def-questions"></div>
+            <button class="check-btn" onclick="checkDefinitions()">✓ Check Definitions</button>
+            <button class="reset-btn" onclick="resetDefinitions()">↺ Reset</button>
+            <div id="def-global-feedback" style="margin-top:1rem; font-weight:500;"></div>
+        </section>
+
+        <hr>
+
+        <!-- ============ SECTION 2: CLASSIFICATION CLINIC ============ -->
+        <section id="classification">
+            <h2>🏥 Part 2: Topic Sentence Clinic</h2>
+            <p style="margin-bottom:1rem;">Label each sentence as <strong>OK</strong>, <strong>Too Broad (TB)</strong>, <strong>Too Narrow (TN)</strong>, <strong>Announces (A)</strong>, or <strong>Incomplete (INC)</strong>.</p>
+            <div id="clinic-questions"></div>
+            <button class="check-btn" onclick="checkClinic()">✓ Check Clinic</button>
+            <button class="reset-btn" onclick="resetClinic()">↺ Reset</button>
+            <div id="clinic-global-feedback" style="margin-top:1rem; font-weight:500;"></div>
+        </section>
+
+        <hr>
+
+        <!-- ============ SECTION 3: PARAGRAPH ANALYSIS ============ -->
+        <section id="paragraph-analysis">
+            <h2>📖 Part 3: Paragraph Doctor</h2>
+            <p style="margin-bottom:1rem;">Read the paragraph below, then answer the two questions.</p>
+            <div class="paragraph-text" id="para-text"></div>
+            <div id="para-questions"></div>
+            <button class="check-btn" onclick="checkParagraph()">✓ Check Paragraph</button>
+            <button class="reset-btn" onclick="resetParagraph()">↺ Reset</button>
+            <div id="para-global-feedback" style="margin-top:1rem; font-weight:500;"></div>
+        </section>
+
+        <hr>
+        <div class="score-box" id="total-score">✅ Total Score: 0 / 3 sections complete</div>
+    </div>
+
+    <script>
+        // ---------- DATA ----------
+        const defQuestions = [
+            {
+                text: "1. What is a topic sentence?",
+                options: [
+                    "A sentence that provides a specific detail or fact.",
+                    "A sentence that expresses the main point of a paragraph and limits the topic.",
+                    "A sentence that concludes the paragraph.",
+                    "A sentence that asks a question to engage the reader."
+                ],
+                correct: 1,
+                explanation: "A topic sentence states the main idea and often includes a controlling idea that limits the topic."
+            },
+            {
+                text: "2. Which two elements does a strong topic sentence usually contain?",
+                options: [
+                    "A topic and a controlling idea.",
+                    "A subject and a verb.",
+                    "A hook and a thesis.",
+                    "A fact and an opinion."
+                ],
+                correct: 0,
+                explanation: "A good topic sentence has a topic (what the paragraph is about) and a controlling idea (the writer's specific focus)."
+            },
+            {
+                text: "3. What is the purpose of a controlling idea in a topic sentence?",
+                options: [
+                    "To announce the title of the essay.",
+                    "To limit the topic and show the reader what aspect will be discussed.",
+                    "To provide a direct quotation.",
+                    "To list all the supporting details."
+                ],
+                correct: 1,
+                explanation: "The controlling idea narrows the topic and tells the reader what specific point the paragraph will develop."
+            }
+        ];
+
+        const clinicItems = [
+            { sentence: "Why coping is an important aspect of recovery will be shown in the following paragraphs.", answer: "INC" },
+            { sentence: "Mr. X has five full-grown children.", answer: "TN" },
+            { sentence: "Quitting smoking may improve your singing voice.", answer: "OK" },
+            { sentence: "This paragraph outlines the negative effects of daylight savings on your health.", answer: "A" },
+            { sentence: "Steven takes vitamin C every morning.", answer: "TN" },
+            { sentence: "This paragraph concerns how helmets should be worn by all hockey players.", answer: "A" },
+            { sentence: "Drug use in Canada is a controversial issue.", answer: "TB" },
+            { sentence: "The greatest thing about Toronto is the night life.", answer: "OK" },
+            { sentence: "How I learned to cook healthier food.", answer: "INC" },
+            { sentence: "The politician’s earnest answers made the audience feel at ease.", answer: "OK" }
+        ];
+
+        const paragraphData = {
+            text: "Learning a second language can provide a deeper understanding of a foreign culture. Social habits that may not make sense to most outsiders might start to make more sense after a few vocabulary lessons. For example, I always wondered why my Dutch cousins rarely said “you’re welcome” after I said “thank you”. My cousin can speak English but sometimes makes mistakes. At first I thought he was being rude, but when I learned more about his language I realized that they don’t use “you’re welcome” the same way we do: in response to “thank you”. They actually say something that translates to “If you please” when they offer you something. This is one of the first things I learned about Dutch culture when I started to learn their language and it gave me a different perspective on the roles of host and guest since in Dutch the onus to be polite is on the host, and not the guest as it seems to be in English.",
+            topicSentence: "Learning a second language can provide a deeper understanding of a foreign culture.",
+            irrelevant: "My cousin can speak English but sometimes makes mistakes."
+        };
+
+        // ---------- RENDER FUNCTIONS ----------
+        function renderDefinitions() {
+            const container = document.getElementById('def-questions');
+            container.innerHTML = defQuestions.map((q, i) => `
+                <div class="question" id="def-q-${i}">
+                    <p>${q.text}</p>
+                    <div class="options">
+                        ${q.options.map((opt, j) => `
+                            <label>
+                                <input type="radio" name="def-${i}" value="${j}"> ${opt}
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div class="feedback" id="def-fb-${i}"></div>
+                </div>
+            `).join('');
+            document.getElementById('def-global-feedback').innerText = '';
+        }
+
+        function renderClinic() {
+            const container = document.getElementById('clinic-questions');
+            container.innerHTML = clinicItems.map((item, i) => `
+                <div class="classify-row" id="clinic-row-${i}">
+                    <span>${i+1}. ${item.sentence}</span>
+                    <select id="clinic-select-${i}">
+                        <option value="">-- Select --</option>
+                        <option value="OK">OK</option>
+                        <option value="TB">Too Broad (TB)</option>
+                        <option value="TN">Too Narrow (TN)</option>
+                        <option value="A">Announces (A)</option>
+                        <option value="INC">Incomplete (INC)</option>
+                    </select>
+                    <span class="feedback" id="clinic-fb-${i}"></span>
+                </div>
+            `).join('');
+            document.getElementById('clinic-global-feedback').innerText = '';
+        }
+
+        function renderParagraph() {
+            document.getElementById('para-text').innerText = paragraphData.text;
+            const container = document.getElementById('para-questions');
+            container.innerHTML = `
+                <div class="question">
+                    <p><strong>a) Which sentence is the topic sentence of the paragraph?</strong></p>
+                    <input type="text" id="para-topic-input" placeholder="Type the topic sentence...">
+                    <div class="feedback" id="para-topic-fb"></div>
+                </div>
+                <div class="question">
+                    <p><strong>b) Which sentence is IRRELEVANT (off-topic)?</strong></p>
+                    <input type="text" id="para-irrelevant-input" placeholder="Type the irrelevant sentence...">
+                    <div class="feedback" id="para-irrelevant-fb"></div>
+                </div>
+            `;
+            document.getElementById('para-global-feedback').innerText = '';
+        }
+
+        // ---------- CHECK FUNCTIONS ----------
+        function checkDefinitions() {
+            let correctCount = 0;
+            defQuestions.forEach((q, i) => {
+                const selected = document.querySelector(`input[name="def-${i}"]:checked`);
+                const fb = document.getElementById(`def-fb-${i}`);
+                if (!selected) {
+                    fb.innerHTML = '<span class="incorrect-feedback">⚠️ Please select an answer.</span>';
+                    return;
+                }
+                const val = parseInt(selected.value);
+                if (val === q.correct) {
+                    fb.innerHTML = `<span class="correct-feedback">✔ Correct! ${q.explanation}</span>`;
+                    correctCount++;
+                } else {
+                    fb.innerHTML = `<span class="incorrect-feedback">✘ Incorrect. ${q.explanation}</span>`;
+                }
+            });
+            document.getElementById('def-global-feedback').innerText =
+                `You got ${correctCount} out of ${defQuestions.length} definition questions right.`;
+            updateTotalScore();
+        }
+
+        function checkClinic() {
+            let correctCount = 0;
+            clinicItems.forEach((item, i) => {
+                const select = document.getElementById(`clinic-select-${i}`);
+                const fb = document.getElementById(`clinic-fb-${i}`);
+                if (!select.value) {
+                    fb.innerHTML = '<span class="incorrect-feedback">⚠️ Please choose.</span>';
+                    return;
+                }
+                if (select.value === item.answer) {
+                    fb.innerHTML = '<span class="correct-feedback">✔</span>';
+                    correctCount++;
+                } else {
+                    fb.innerHTML = `<span class="incorrect-feedback">✘ (correct: ${item.answer})</span>`;
+                }
+            });
+            document.getElementById('clinic-global-feedback').innerText =
+                `You classified ${correctCount} out of ${clinicItems.length} sentences correctly.`;
+            updateTotalScore();
+        }
+
+        function checkParagraph() {
+            const topicInput = document.getElementById('para-topic-input').value.trim();
+            const irrelevantInput = document.getElementById('para-irrelevant-input').value.trim();
+            const topicFb = document.getElementById('para-topic-fb');
+            const irrelevantFb = document.getElementById('para-irrelevant-fb');
+            let topicCorrect = false;
+            let irrelevantCorrect = false;
+
+            // Simple normalization: remove punctuation and extra spaces
+            const normalize = s => s.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "").replace(/\s{2,}/g, " ").trim();
+            const normTopic = normalize(paragraphData.topicSentence);
+            const normIrrelevant = normalize(paragraphData.irrelevant);
+
+            if (normalize(topicInput) === normTopic) {
+                topicFb.innerHTML = '<span class="correct-feedback">✔ Correct! That is the topic sentence.</span>';
+                topicCorrect = true;
+            } else if (topicInput === '') {
+                topicFb.innerHTML = '<span class="incorrect-feedback">⚠️ Please enter a sentence.</span>';
+            } else {
+                topicFb.innerHTML = `<span class="incorrect-feedback">✘ Not quite. The topic sentence is: "${paragraphData.topicSentence}"</span>`;
+            }
+
+            if (normalize(irrelevantInput) === normIrrelevant) {
+                irrelevantFb.innerHTML = '<span class="correct-feedback">✔ Correct! That sentence is off-topic.</span>';
+                irrelevantCorrect = true;
+            } else if (irrelevantInput === '') {
+                irrelevantFb.innerHTML = '<span class="incorrect-feedback">⚠️ Please enter a sentence.</span>';
+            } else {
+                irrelevantFb.innerHTML = `<span class="incorrect-feedback">✘ Not quite. The irrelevant sentence is: "${paragraphData.irrelevant}"</span>`;
+            }
+
+            const total = (topicCorrect ? 1 : 0) + (irrelevantCorrect ? 1 : 0);
+            document.getElementById('para-global-feedback').innerText =
+                `You got ${total} out of 2 paragraph questions right.`;
+            updateTotalScore();
+        }
+
+        function updateTotalScore() {
+            // Count sections where at least one answer is correct (or all answers if we want)
+            const defCorrect = defQuestions.filter((q, i) => {
+                const sel = document.querySelector(`input[name="def-${i}"]:checked`);
+                return sel && parseInt(sel.value) === q.correct;
+            }).length;
+            const clinicCorrect = clinicItems.filter((item, i) => {
+                const sel = document.getElementById(`clinic-select-${i}`);
+                return sel && sel.value === item.answer;
+            }).length;
+            const topicSel = document.getElementById('para-topic-input')?.value.trim();
+            const irrelevantSel = document.getElementById('para-irrelevant-input')?.value.trim();
+            const normalize = s => s.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "").replace(/\s{2,}/g, " ").trim();
+            const paraCorrect = (normalize(topicSel||"") === normalize(paragraphData.topicSentence) ? 1 : 0) +
+                                (normalize(irrelevantSel||"") === normalize(paragraphData.irrelevant) ? 1 : 0);
+
+            const sectionsComplete = (defCorrect === defQuestions.length ? 1 : 0) +
+                                     (clinicCorrect === clinicItems.length ? 1 : 0) +
+                                     (paraCorrect === 2 ? 1 : 0);
+            document.getElementById('total-score').innerText =
+                `✅ Total Score: ${sectionsComplete} / 3 sections complete`;
+        }
+
+        // ---------- RESET FUNCTIONS ----------
+        function resetDefinitions() {
+            document.querySelectorAll('input[name^="def-"]').forEach(r => r.checked = false);
+            document.querySelectorAll('[id^="def-fb-"]').forEach(el => el.innerHTML = '');
+            document.getElementById('def-global-feedback').innerText = '';
+            updateTotalScore();
+        }
+
+        function resetClinic() {
+            document.querySelectorAll('[id^="clinic-select-"]').forEach(sel => sel.value = '');
+            document.querySelectorAll('[id^="clinic-fb-"]').forEach(el => el.innerHTML = '');
+            document.getElementById('clinic-global-feedback').innerText = '';
+            updateTotalScore();
+        }
+
+        function resetParagraph() {
+            document.getElementById('para-topic-input').value = '';
+            document.getElementById('para-irrelevant-input').value = '';
+            document.getElementById('para-topic-fb').innerHTML = '';
+            document.getElementById('para-irrelevant-fb').innerHTML = '';
+            document.getElementById('para-global-feedback').innerText = '';
+            updateTotalScore();
+        }
+
+        // ---------- INITIALISE ----------
+        renderDefinitions();
+        renderClinic();
+        renderParagraph();
+    </script>
+</body>
+</html>
